@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card auth-card--wide">
+    <div class="auth-header">
+      <span class="auth-icon">📋</span>
+      <h1>Create Account</h1>
+      <p>Join the PlagCheck platform</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('register') }}" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-row">
+        <div class="form-group">
+          {{ form.username.label }}
+          {{ form.username(class="form-control", placeholder="john_doe") }}
+          {% for error in form.username.errors %}
+            <span class="form-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          {{ form.email.label }}
+          {{ form.email(class="form-control", placeholder="john@university.ac.cm") }}
+          {% for error in form.email.errors %}
+            <span class="form-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        {{ form.role.label }}
+        {{ form.role(class="form-control") }}
+        {% for error in form.role.errors %}
+          <span class="form-error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          {{ form.password.label }}
+          {{ form.password(class="form-control", placeholder="Min 8 chars, upper+lower+number+symbol") }}
+          {% for error in form.password.errors %}
+            <span class="form-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          {{ form.confirm_password.label }}
+          {{ form.confirm_password(class="form-control", placeholder="Repeat password") }}
+          {% for error in form.confirm_password.errors %}
+            <span class="form-error">{{ error }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="password-rules">
+        <span>Password must contain:</span>
+        <ul>
+          <li>At least 8 characters</li>
+          <li>Uppercase &amp; lowercase letters</li>
+          <li>At least one number</li>
+          <li>At least one special character (@$!%*?&amp;_-)</li>
+        </ul>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="auth-footer">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+</div>
+{% endblock %}

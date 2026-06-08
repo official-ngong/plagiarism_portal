@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <div class="form-card-header">
+      <h1>Submit Document</h1>
+      <p>Upload your work for plagiarism analysis</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('submit') }}" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ form.title.label }}
+        {{ form.title(class="form-control", placeholder="e.g. Final Year Project - Chapter 2") }}
+        {% for error in form.title.errors %}
+          <span class="form-error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.description.label }}
+        {{ form.description(class="form-control form-textarea", rows=4, placeholder="Brief description of your submission (optional)") }}
+        {% for error in form.description.errors %}
+          <span class="form-error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.document.label }}
+        <div class="file-upload-zone" id="dropzone">
+          {{ form.document(class="file-input", id="file-input", accept=".pdf,.docx,.txt") }}
+          <label for="file-input" class="file-label">
+            <span class="file-icon">📎</span>
+            <span id="file-name">Click to select or drag & drop</span>
+            <span class="file-hint">PDF, DOCX, TXT · Max 5MB</span>
+          </label>
+        </div>
+        {% for error in form.document.errors %}
+          <span class="form-error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="security-note">
+        🔒 Your file is stored securely with a unique identifier. Only you and lecturers can view it.
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Submit for Review</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Update displayed filename when user selects a file
+  document.getElementById('file-input').addEventListener('change', function() {
+    const name = this.files[0] ? this.files[0].name : 'Click to select or drag & drop';
+    document.getElementById('file-name').textContent = name;
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <a href="{{ url_for('view_submission', sub_id=submission.id) }}" class="back-link">← Back to Submission</a>
+    <h1>Assign Plagiarism Score</h1>
+    <p class="subtitle">Submission: <strong>{{ submission.title }}</strong> by {{ submission.author.username }}</p>
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.plagiarism_score.label }}
+        {{ form.plagiarism_score(class="form-control", placeholder="e.g. 23.5") }}
+        {% for error in form.plagiarism_score.errors %}
+          <span class="form-error">{{ error }}</span>
+        {% endfor %}
+        <span class="form-hint">Enter a value between 0 (no plagiarism) and 100 (fully plagiarized)</span>
+      </div>
+      <button type="submit" class="btn-primary">Save Score</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

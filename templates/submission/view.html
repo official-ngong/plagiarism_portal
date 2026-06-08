@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <div class="detail-header">
+      <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+      <span class="badge badge-{{ submission.status }}">{{ submission.status }}</span>
+    </div>
+
+    <h1>{{ submission.title }}</h1>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <label>Submitted by</label>
+        <span class="mono">{{ submission.author.username }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Submitted at</label>
+        <span>{{ submission.submitted_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+      </div>
+      <div class="detail-item">
+        <label>File</label>
+        <span class="mono">{{ submission.original_name }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Plagiarism Score</label>
+        {% if submission.plagiarism_score is not none %}
+          <span class="score-large score-{{ 'high' if submission.plagiarism_score > 50 else ('medium' if submission.plagiarism_score > 20 else 'low') }}">
+            {{ submission.plagiarism_score }}%
+          </span>
+        {% else %}
+          <span class="muted">Not reviewed yet</span>
+        {% endif %}
+      </div>
+      {% if submission.reviewed_at %}
+      <div class="detail-item">
+        <label>Reviewed at</label>
+        <span>{{ submission.reviewed_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if submission.description %}
+    <div class="detail-description">
+      <label>Description</label>
+      {# Output is already sanitized on input — safe to render as text #}
+      <p>{{ submission.description }}</p>
+    </div>
+    {% endif %}
+
+    {% if current_user.role == 'lecturer' %}
+    <div class="lecturer-actions">
+      <a href="{{ url_for('score_submission', sub_id=submission.id) }}" class="btn-primary">
+        {% if submission.plagiarism_score is not none %}Update Score{% else %}Assign Score{% endif %}
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
